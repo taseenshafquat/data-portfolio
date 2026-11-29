@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taseen Shafquat | Data Analyst Portfolio</title>
+<meta name="description" content="Data analytics portfolio of Taseen Shafquat: Python ETL, SQL and dashboard case studies that turn messy business data into clear decisions.">
+<meta name="theme-color" content="#0b0b0f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b0f;--ink:#f3efe8;--mute:#a09b93;--acc:#ff6a1a;--line:rgba(255,255,255,.12);--panel:rgba(14,14,19,.8)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.65 Barlow,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",Impact,sans-serif;font-weight:700;line-height:1.02}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+#scene{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+.top{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 24px;background:linear-gradient(var(--bg),rgba(11,11,15,0))}
+.top b{font:700 1.25rem "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.02em}
+.top nav{display:flex;gap:22px}
+.top nav a{text-decoration:none;color:var(--mute);font-weight:500}
+.top nav a:hover{color:var(--ink)}
+.s{position:relative;z-index:2;min-height:100vh;display:flex;align-items:center;padding:110px 24px 80px}
+.w{width:100%;max-width:1060px;margin:0 auto}
+#hero h1{font-size:clamp(3rem,8.4vw,6.6rem);max-width:9.5em;letter-spacing:-.01em}
+#hero p{max-width:34em;margin-top:22px;color:#d8d3ca;font-size:1.15rem}
+.go{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{display:inline-block;padding:13px 22px;border-radius:4px;text-decoration:none;font-weight:500;border:1px solid var(--line)}
+.btn.main{background:var(--acc);border-color:var(--acc);color:#140a02;font-weight:600}
+.btn:hover{border-color:var(--ink)}
+.btn.main:hover{background:#ff8341}
+h2{font-size:clamp(2.2rem,4.6vw,3.6rem);margin-bottom:28px}
+.panel{background:var(--panel);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:6px;padding:28px}
+.cases{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.cases .lead{grid-column:1/-1}
+.cases h3{font-size:1.9rem;margin-bottom:12px}
+.cases p{color:#d8d3ca;max-width:62ch}
+.cases p+p{margin-top:10px}
+.cases dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line);font-size:.97rem}
+.cases dt{color:var(--mute)}
+.cases dd a{color:var(--acc)}
+.lead{border-left:3px solid var(--acc)}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.tools h3{font-size:1.5rem;margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;list-style:none}
+.chips li{padding:6px 14px;border:1px solid var(--line);border-radius:4px;color:#e8e3da}
+.contact p{max-width:34em;color:#d8d3ca;margin-bottom:24px}
+.contact .go{margin-top:0}
+footer{position:relative;z-index:2;padding:26px 24px 40px;color:var(--mute);font-size:.9rem;text-align:center;background:var(--bg)}
+#stage{position:fixed;right:24px;bottom:22px;z-index:5;display:flex;align-items:center;gap:10px;font-weight:500;color:var(--ink);background:var(--panel);padding:8px 14px;border:1px solid var(--line);border-radius:4px}
+#stage::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--acc)}
+@media(max-width:720px){
+ .top nav{gap:14px;font-size:.95rem}
+ .s{padding:96px 18px 64px}
+ .cases,.tools{grid-template-columns:1fr}
+ .panel{padding:22px}
+ #stage{right:12px;bottom:12px}
+ #hero .w{text-shadow:0 2px 18px #0b0b0f}
+}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{display:flex;flex-direction:column;align-items:flex-start;transition:border-color .2s}
+.card:hover{border-color:var(--acc)}
+.card h3{font-size:1.7rem;margin-bottom:6px}
+.card .tg{color:var(--acc);font-size:.9rem;margin-bottom:12px}
+.card p{color:#d8d3ca;margin-bottom:18px}
+.card .btn{margin-top:auto}
+button.btn{font:inherit;font-weight:600;cursor:pointer}
+button.btn:disabled{opacity:.6;cursor:wait}
+.mu{color:var(--mute);font-size:.93rem;margin-top:10px}
+#md{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.86);display:flex;align-items:center;justify-content:center;padding:16px}
+#md[hidden]{display:none}
+.mx{position:relative;display:grid;grid-template-columns:136px minmax(0,1fr);grid-template-rows:minmax(0,1fr);width:min(1280px,100%);height:min(92vh,900px);background:#101015;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+#mc{position:absolute;top:8px;right:14px;z-index:3;background:none;border:0;color:var(--ink);font-size:2rem;line-height:1;cursor:pointer}
+.ths{overflow-y:auto;padding:12px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:10px;background:#0c0c10}
+.th{position:relative;width:100%;aspect-ratio:4/3;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px;overflow:hidden;background:#16161c;border:2px solid var(--line);border-radius:5px;color:var(--mute);font:inherit;font-size:.72rem;line-height:1.2;text-align:center;cursor:pointer}
+.th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5}
+.th b,.th span{position:relative}
+.th b{font-size:1.25rem;color:var(--ink)}
+.th:hover{border-color:var(--ink)}
+.th[aria-pressed=true]{border-color:var(--acc);color:var(--ink)}
+.mv{display:flex;flex-direction:column;min-width:0;min-height:0}
+.mh{padding:14px 56px 8px 24px}
+.mh h3{font-size:1.9rem;display:inline;margin-right:12px}
+.mh span{color:var(--acc);font-size:.95rem}
+.stw{position:relative;flex:1;min-height:0}
+.st{position:absolute;inset:0;overflow:auto;padding:4px 68px 16px}
+.st h3{font-size:1.4rem;margin-bottom:12px}
+.ar{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:44px;height:44px;border-radius:50%;background:#fff;color:#111;border:0;font-size:1.6rem;line-height:1;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.5)}
+.ar.l{left:12px}.ar.r{right:12px}
+.ab{display:flex;gap:10px;flex-wrap:wrap;padding:12px 24px;border-top:1px solid var(--line)}
+.ab .btn{padding:9px 18px}
+.ab [hidden]{display:none}
+.desc{border:1px solid var(--line);border-radius:4px;padding:14px;color:#d8d3ca;font-size:.97rem;white-space:pre-line;background:rgba(0,0,0,.25)}
+.dsc{margin:0 24px 18px;max-height:130px;overflow:auto}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+figure{min-width:0}
+figcaption{font-weight:600;color:var(--acc);margin-bottom:6px}
+.tw{overflow:auto;max-height:360px;border:1px solid var(--line);border-radius:4px;margin-top:14px}
+.ba .tw{margin-top:0}
+table{border-collapse:collapse;font-size:.85rem;width:100%}
+th,td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{position:sticky;top:0;background:#16161c}
+td.nu{color:var(--acc)}
+pre{margin:0 0 14px;padding:14px;background:#07070a;border:1px solid var(--line);border-radius:4px;overflow:auto;max-height:380px;font:13px/1.55 ui-monospace,Consolas,monospace}
+.im{max-width:100%;border-radius:4px}
+.fr{width:100%;height:520px;border:0;border-radius:4px;background:#fff}
+.kp{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.kp div{flex:1;min-width:110px;border:1px solid var(--line);border-radius:4px;padding:10px 14px;color:var(--mute);font-size:.85rem}
+.kp b{display:block;font:700 1.7rem "Barlow Condensed",sans-serif;color:var(--ink)}
+.bar{display:grid;grid-template-columns:100px 1fr 70px;gap:10px;align-items:center;width:100%;background:none;border:0;color:var(--ink);font:inherit;padding:5px 6px;cursor:pointer;border-radius:4px;text-align:left}
+.bar i{display:block;height:12px;background:var(--acc);border-radius:2px}
+.bar em{font-style:normal;text-align:right;color:var(--mute)}
+.bar[aria-pressed=true]{background:rgba(255,106,26,.14)}
+#tools{margin-top:20px}#tools h3{font-size:1.35rem;margin-bottom:14px}
+.stp{list-style:none;counter-reset:s;display:grid;gap:12px;padding:0}
+.stp li{counter-increment:s;position:relative;border:1px solid var(--line);border-radius:4px;padding:12px 14px 12px 52px;color:#d8d3ca}
+.stp li::before{content:counter(s);position:absolute;left:16px;top:8px;font:700 1.6rem "Barlow Condensed",sans-serif;color:var(--acc)}
+.stp b{display:block;color:var(--ink)}
+.st.zs{display:flex;flex-direction:column;overflow:hidden}
+.st:fullscreen{background:#101015;padding:12px}
+.zv{flex:1;min-height:0;overflow:auto;border:1px solid var(--line);border-radius:4px;background:#fff}
+#zi{display:block;border:0;transform-origin:0 0}
+.zb{flex:none;display:flex;align-items:center;gap:10px;padding-top:10px}
+.zb input{flex:1;min-width:80px;accent-color:var(--acc)}
+.zb button{background:none;border:1px solid var(--line);color:var(--ink);border-radius:4px;min-width:36px;height:34px;padding:0 10px;font:inherit;cursor:pointer}
+.zb button:hover{border-color:var(--acc)}
+.zb b{min-width:46px;text-align:right}
+.pb{background:#f3f2f1;color:#252423;font:13px/1.4 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;padding:8px;border-radius:6px}
+.pbn{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:2px 4px 8px;color:#605e5c;font-size:12px}
+.pbn .lnk{color:#0f6cbd;white-space:nowrap}
+.pbk{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-bottom:8px}
+.pbk div{background:#fff;border:1px solid #e1dfdd;border-radius:4px;padding:12px 10px;min-width:0}
+.pbk span{display:block;color:#605e5c;font-size:12px;margin-bottom:6px}
+.pbk b{font-size:22px;font-weight:600;color:#252423}
+.pbg{display:grid;grid-template-columns:1.15fr 1fr .92fr;gap:8px;margin-bottom:8px;align-items:stretch}
+.pbc{background:#fff;border:1px solid #e1dfdd;border-radius:4px;padding:10px 12px;min-width:0}
+.pbc h4{font:600 14px "Segoe UI",system-ui,sans-serif;color:#252423;margin:0 0 6px}
+.pbc h4 small{display:block;font-weight:400;font-size:13px;color:#605e5c}
+.pbc svg{display:block;width:100%;height:auto}
+.pb [data-d]{cursor:pointer}
+.pb .dim{opacity:.3}
+.tmw{position:relative;aspect-ratio:440/250}
+.tmw button{position:absolute;box-sizing:border-box;border:1px solid #fff;padding:0;cursor:pointer;overflow:hidden}
+.tmw button span{position:absolute;left:6px;top:4px;right:4px;font-size:12px;color:#fff;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lgn{display:flex;flex-wrap:wrap;gap:2px 12px;margin-top:8px;color:#605e5c;font-size:11px}
+.lgn u{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px}
+.pbt table{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed}
+.pbt th{position:static;background:none;color:#252423;font-weight:400;white-space:normal;vertical-align:bottom;border-bottom:1px solid #252423;padding:4px 6px}
+.pbt td{border:0;padding:3px 6px;white-space:nowrap}
+.pbt tbody tr{cursor:pointer}
+.pbt tbody tr.dim{opacity:.35}
+.pbt tfoot td{border-top:1px solid #252423;font-weight:600;padding-top:6px}
+.db{height:16px}.db b{display:block;height:100%;background:#12239E}
+.mm{text-align:right}.mm i{font-style:normal;font-weight:700;margin-right:6px;font-size:15px}
+.lnk{background:none;border:0;color:var(--acc);font:inherit;text-decoration:underline;cursor:pointer;padding:0}
+.xs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.xs button{background:none;border:1px solid var(--line);color:var(--ink);border-radius:4px;padding:6px 12px;font:inherit;cursor:pointer}
+.xs button[aria-pressed=true]{border-color:var(--acc);background:rgba(255,106,26,.14)}
+.pb>.pbc{margin-bottom:8px}
+.pbg.adv{grid-template-columns:1.5fr 1fr}
+.ins{margin:6px 0 0 18px;line-height:1.8}.ins b{color:#12239E}
+.pb .seg{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.pbc>.seg{margin:2px 0 6px}
+.pb .seg button{border:1px solid #c8c6c4;background:#fff;color:#252423;border-radius:3px;padding:3px 9px;font:inherit;font-size:12px;cursor:pointer}
+.pb .seg button[aria-pressed=true]{background:#118DFF;border-color:#118DFF;color:#fff}
+.pb .heat{width:100%;border-collapse:collapse;font-size:12px;table-layout:fixed}
+.pb .heat th{position:static;background:none;color:#605e5c;font-weight:400;padding:4px 2px;text-align:center;border:0}
+.pb .heat td{text-align:center;padding:9px 2px;border:2px solid #fff}
+@media(max-width:720px){.pbg.adv{grid-template-columns:1fr}}
+@media(max-width:720px){.pbk{grid-template-columns:repeat(2,1fr)}.pbg{grid-template-columns:1fr}}
+video.vd{display:block;width:100%;max-height:62vh;background:#000;border-radius:4px}
+.lbx .fr{height:70vh}
+.chips li.nx{color:var(--mute);border-style:dashed}
+.certs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.certs h3{font-size:1.4rem;margin-bottom:6px}.certs p{color:var(--mute);margin-bottom:16px}
+#lb{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.82);display:flex;align-items:center;justify-content:center;padding:20px}
+#lb[hidden]{display:none}
+.lbx{background:#101015;border:1px solid var(--line);border-radius:6px;padding:22px;max-width:1000px;width:100%;max-height:90vh;overflow:auto;position:relative}
+.lbx .tw{max-height:none}
+#lc{position:absolute;top:6px;right:12px;background:none;border:0;color:var(--ink);font-size:1.8rem;cursor:pointer}
+@media(max-width:720px){.cards,.certs,.ba{grid-template-columns:1fr}.fr{height:380px}
+ .mx{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);height:96vh}
+ .ths{flex-direction:row;overflow:auto hidden;border-right:0;border-bottom:1px solid var(--line);padding:8px}
+ .th{width:92px}
+ .st{padding:4px 14px 14px}.ar{display:none}.mh h3{font-size:1.5rem}.dsc{max-height:100px}}
+
+.hb-code{background:#0b0b0f;border:1px solid var(--line);border-radius:4px;padding:12px;overflow-x:auto;font:.84rem/1.5 ui-monospace,Consolas,monospace;color:#e8e3da;margin:10px 0 16px}
+.hb-res{margin:14px 0}.hb-res h4{font-size:1.05rem;color:var(--acc);margin-bottom:8px}
+.hb-bars{display:grid;gap:8px;margin-bottom:12px}
+.hb-row{display:grid;grid-template-columns:minmax(120px,30%) 1fr auto;gap:10px;align-items:center;font-size:.9rem}
+.hb-track{background:rgba(255,255,255,.08);height:14px;border-radius:3px;overflow:hidden}
+.hb-row i{display:block;height:100%;background:var(--acc)}
+.hb-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}
+.hb-kpi{border:1px solid var(--line);border-radius:4px;padding:12px}
+.hb-kpi b{display:block;font:700 1.6rem "Barlow Condensed","Arial Narrow",sans-serif;color:var(--acc)}
+.hb-kpi span{color:var(--mute);font-size:.85rem}
+.hb-find{margin-top:14px;padding:12px 14px;border-left:3px solid var(--acc);background:rgba(255,106,26,.08)}
+.hb-sum{padding-left:20px;display:grid;gap:8px}
+</style>
+</head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
+<header class="top">
+ <b>Taseen Shafquat</b>
+ <nav aria-label="Main"><a href="#work">Portfolio</a><a href="#tools">Tools</a><a href="#certs">Certifications</a><a href="#contact">Contact</a></nav>
+</header>
+<div id="stage" aria-hidden="true">Raw data</div>
+
+<main>
+<section class="s" id="hero">
+ <div class="w">
+  <h1>Messy data in. Clear decisions out.</h1>
+  <p>I’m Taseen, a Karachi-based analyst with a marketing background. I clean, model and visualize business data using Python, SQL, Excel and Power BI.</p>
+  <div class="go"><a class="btn main" href="#work">See the portfolio</a><a class="btn" href="https://www.linkedin.com/in/taseen-shafquat/" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="https://github.com/taseenshafquat" target="_blank" rel="noopener">GitHub</a><a class="btn" href="https://public.tableau.com/app/profile/taseen.shafquat/vizzes" target="_blank" rel="noopener">Tableau</a><a class="btn" href="#contact">Contact me</a></div>
+ </div>
+</section>
+
+<section class="s" id="work">
+ <div class="w">
+  <h2>Data portfolio &amp; vizes</h2>
+  <div class="cards" id="cards"></div>
+  <div class="panel" id="tools">
+   <h3>Tools</h3>
+   <ul class="chips"><li>Python</li><li>pandas</li><li>SQL</li><li>SQLite</li><li>Excel</li><li>Power BI</li><li>Tableau</li><li>ETL</li><li>Data validation</li><li>Data modeling</li></ul>
+  </div>
+ </div>
+</section>
+
+<section class="s" id="certs">
+ <div class="w">
+  <h2>Certifications</h2>
+  <div class="certs">
+   <article class="panel"><h3>Data Analytics and Business Intelligence</h3><p>Digiskills · 2026</p><button class="btn" data-f="assets/certs/cert-1.pdf">View certificate</button></article>
+   <article class="panel"><h3>Artificial Intelligence using Python</h3><p>Digiskills · 2026</p><button class="btn" data-f="assets/certs/cert-2.pdf">View certificate</button></article>
+   <article class="panel"><h3>Certified Data Visualization Expert</h3><p>KarachidotAI · 2026</p><button class="btn" data-f="assets/certs/cert-3.pdf">View certificate</button></article>
+  </div>
+ </div>
+</section>
+
+<section class="s contact" id="contact">
+ <div class="w">
+  <h2>Let’s talk about your data</h2>
+  <p>I’m open to data analyst roles and freelance data projects. Send me a message and I’ll reply within a day.</p>
+  <div class="go">
+   <a class="btn main" href="mailto:taseenahmedshafquat@outlook.com">Email me</a>
+   <a class="btn" href="tel:+923013240058">Call +92 301 3240058</a>
+   <a class="btn" href="https://www.linkedin.com/in/taseen-shafquat/">LinkedIn</a>
+   <a class="btn" href="https://github.com/taseenshafquat">GitHub</a>
+   <a class="btn" href="https://public.tableau.com/app/profile/taseen.shafquat/vizzes">Tableau</a>
+   <a class="btn" href="assets/resume/Taseen-Shafquat-Resume.pdf" download>Download resume</a>
+  </div>
+  <p class="mu" style="margin-top:18px">taseenahmedshafquat@outlook.com · +92 301 3240058</p>
+ </div>
+</section>
+</main>
+<footer>© 2026 Taseen Shafquat</footer>
+
+<div id="md" hidden role="dialog" aria-modal="true" aria-labelledby="mt"><div class="mx">
+ <button id="mc" aria-label="Close">×</button>
+ <div class="ths" id="ths"></div>
+ <div class="mv">
+  <div class="mh"><h3 id="mt"></h3><span id="mg"></span></div>
+  <div class="stw"><button class="ar l" id="pr" aria-label="Previous">‹</button><div class="st" id="st"></div><button class="ar r" id="nx" aria-label="Next">›</button></div>
+  <div class="ab" id="ab"></div>
+  <div class="dsc desc" id="dsc"></div>
+ </div>
+</div></div>
+<div id="lb" hidden><div class="lbx"><button id="lc" aria-label="Close">×</button><div id="lt"></div></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+var cv=document.getElementById('scene'),R;
+if(!window.THREE){cv.style.display='none';return;}
+try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});}catch(e){cv.style.display='none';return;}
+R.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+var S=new THREE.Scene();S.fog=new THREE.Fog(0x0b0b0f,18,46);
+var C=new THREE.PerspectiveCamera(50,1,.1,100);
+S.add(new THREE.AmbientLight(0xffffff,.55));
+var d=new THREE.DirectionalLight(0xff8a3d,1.1);d.position.set(6,12,8);S.add(d);
+var r=new THREE.DirectionalLight(0x6c7cff,.5);r.position.set(-8,4,-6);S.add(r);
+var small=innerWidth<720,cols=small?9:16,rows=small?8:10,N=cols*rows;
+var M=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),new THREE.MeshStandardMaterial({roughness:.5,metalness:.1}),N);
+S.add(M);
+var A=[],col=new THREE.Color(),lo=new THREE.Color(0x3a3d4a),hi=new THREE.Color(0xff6a1a),i;
+for(i=0;i<N;i++){
+ var x=i%cols,z=(i/cols)|0,px=(x-(cols-1)/2)*1.5,pz=(z-(rows-1)/2)*1.5;
+ var h=.6+3.4*Math.pow((Math.sin(x*.55)+Math.cos(z*.6)+2)/4,2)+Math.random()*.5;
+ var u=Math.random()*2-1,t=Math.random()*6.283,s=Math.sqrt(1-u*u),rad=6+Math.random()*10;
+ A.push({c:[rad*s*Math.cos(t),rad*u*.8+3,rad*s*Math.sin(t)],o:[px,h/2,pz],h:h,
+  q:[Math.random()*6,Math.random()*6,Math.random()*6],ph:Math.random()*6.28});
+ col.copy(lo).lerp(hi,Math.min(1,(h-.6)/3.6));M.setColorAt(i,col);
+}
+M.instanceColor.needsUpdate=true;
+var rm=matchMedia('(prefers-reduced-motion: reduce)').matches,p=0,tp=0,D=new THREE.Object3D(),cap=document.getElementById('stage');
+function sc(){var m=document.documentElement.scrollHeight-innerHeight;tp=m>0?scrollY/m:0;}
+function size(){R.setSize(innerWidth,innerHeight,false);C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix();}
+function sm(a,b,v){v=Math.min(1,Math.max(0,(v-a)/(b-a)));return v*v*(3-2*v);}
+addEventListener('scroll',sc,{passive:true});addEventListener('resize',function(){size();sc();});
+size();sc();
+function tick(ms){
+ p+=(tp-p)*(rm?1:.07);
+ var e=sm(.04,.38,p),tm=ms*.001,k,a;
+ for(k=0;k<N;k++){
+  a=A[k];
+  D.position.set(a.c[0]+(a.o[0]-a.c[0])*e,a.c[1]+(1-e)*Math.sin(tm+a.ph)*.6+(a.o[1]-a.c[1])*e,a.c[2]+(a.o[2]-a.c[2])*e);
+  D.rotation.set(a.q[0]*(1-e),a.q[1]*(1-e),a.q[2]*(1-e));
+  D.scale.set(.35+.25*e,.35+(a.h-.35)*e,.35+.25*e);
+  D.updateMatrix();M.setMatrixAt(k,D.matrix);
+ }
+ M.instanceMatrix.needsUpdate=true;
+ var ang=-.6+p*1.5,rd=24-sm(.3,1,p)*9,y=7-sm(.45,1,p)*4.5;
+ C.position.set(Math.sin(ang)*rd,y,Math.cos(ang)*rd);C.lookAt(0,1.5,0);
+ var txt=p<.2?'Raw data':p<.62?'Cleaned and validated':'Ready to analyze';
+ if(cap.textContent!==txt)cap.textContent=txt;
+ R.render(S,C);requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+})();
+</script>
+<script>
+(function(){
+var P=[
+{name:"Hubway bike-share SQL analysis",tag:"SQL · SQLite · Business analysis",repo:"https://github.com/taseenshafquat/sql-portfolio",blurb:"Fifteen SQL questions on bike-share trips. Each shows its query, result, chart and finding.",desc:"Business questions on Hubway bike-share trip data, answered with SQL. Each question shows its query, the result table, a chart, and the finding.",slides:[{"t": "Q1", "k": "res", "qt": "Q1. What was the duration of the longest trip? What was the average trip duration? What was the smallest trip duration?", "sql": "SELECT MAX(duration) AS longest_trip,\n       AVG(duration) AS average_trip,\n       MIN(duration) AS smallest_trip\nFROM trips;", "res": [{"cols": ["longest_trip", "average_trip", "smallest_trip"], "rows": [[9720, 912.3, 0]]}], "finding": "Trips averaged about 15 minutes (912 seconds), with the longest at 9,720 seconds (2 hours 42 minutes). The shortest is 0 seconds, which is worth checking as a possible data error."}, {"t": "Q2", "k": "res", "qt": "Q2. How many trips were taken by 'Registered' users?", "sql": "SELECT COUNT(*) AS registered_trips\nFROM trips\nWHERE sub_type = 'Registered';", "res": [{"cols": ["registered_trips"], "rows": [[5508]]}], "finding": "5,508 of 7,850 trips (70.2%) were taken by registered users."}, {"t": "Q3", "k": "res", "qt": "Q3. How many trips were taken by male users in comparison to female users, for registered users only?", "sql": "SELECT gender, COUNT(*) AS total_trips\nFROM trips\nWHERE sub_type = 'Registered'\nGROUP BY gender\nORDER BY total_trips DESC;", "res": [{"cols": ["gender", "total_trips"], "rows": [["Male", 4115], ["Female", 1393]]}], "finding": "Of 5,508 registered trips, 74.7% were taken by men and 25.3% by women."}, {"t": "Q4", "k": "res", "qt": "Q4. Do registered or casual users take longer trips?", "sql": "SELECT sub_type, AVG(duration) AS avg_duration\nFROM trips\nGROUP BY sub_type\nORDER BY avg_duration DESC;", "res": [{"cols": ["sub_type", "avg_duration"], "rows": [["Casual", 1496.0], ["Registered", 664.1]]}], "finding": "Casual riders averaged 1,496 seconds (about 25 minutes) per trip, more than double the 664 seconds (about 11 minutes) for registered riders."}, {"t": "Q5", "k": "res", "qt": "Q5. Which bike was used for the most trips?", "sql": "SELECT bike_number, COUNT(*) AS total_trips\nFROM trips\nGROUP BY bike_number\nORDER BY total_trips DESC\nLIMIT 1;", "res": [{"cols": ["bike_number", "total_trips"], "rows": [["B00401", 18]]}], "finding": "Bike B00401 was used for the most trips, with 18."}, {"t": "Q6", "k": "res", "qt": "Q6. What is the average duration of trips by users over the age of 30?", "sql": "-- birth_date is a birth year; age = trip year minus birth year\nSELECT AVG(duration) AS avg_duration_over_30\nFROM trips\nWHERE (CAST(strftime('%Y', start_date) AS INTEGER) - birth_date) > 30;", "res": [{"cols": ["avg_duration_over_30"], "rows": [[669.9]]}], "finding": "Riders over 30 averaged 670 seconds (about 11 minutes) per trip."}, {"t": "Q7", "k": "res", "qt": "Q7. Which stations are most frequently used for round trips?", "sql": "SELECT s.station AS station_name, COUNT(*) AS round_trips_total\nFROM trips t\nLEFT JOIN stations s ON t.start_station = s.id\nWHERE t.start_station = t.end_station\nGROUP BY s.station\nORDER BY round_trips_total DESC\nLIMIT 5;", "res": [{"cols": ["station_name", "round_trips_total"], "rows": [["The Esplanade - Beacon St. at Arlington St.", 14], ["Newbury St / Hereford St", 14], ["Charles Circle - Charles St. at Cambridge St.", 14], ["Boston Public Library - 700 Boylston St.", 13], ["Beacon St / Mass Ave", 13]]}], "finding": "Three stations tied with 14 round trips each: The Esplanade - Beacon St. at Arlington St., Newbury St / Hereford St, and Charles Circle - Charles St. at Cambridge St."}, {"t": "Q8", "k": "res", "qt": "Q8. How many trips start and end in different municipalities?", "sql": "SELECT COUNT(*) AS cross_municipality_trips\nFROM trips t\nJOIN stations ss ON t.start_station = ss.id\nJOIN stations es ON t.end_station = es.id\nWHERE ss.municipality <> es.municipality;", "res": [{"cols": ["cross_municipality_trips"], "rows": [[1598]]}], "finding": "1,598 trips (20.4%) started and ended in different municipalities."}, {"t": "Q9", "k": "res", "qt": "Q9. How many trips incurred additional fees (lasted longer than 30 minutes)?", "sql": "SELECT COUNT(*) AS trips_over_30_min\nFROM trips\nWHERE duration / 60.0 > 30;", "res": [{"cols": ["trips_over_30_min"], "rows": [[620]]}], "finding": "620 trips (7.9%) lasted longer than 30 minutes."}, {"t": "Q10", "k": "res", "qt": "Q10. Which bike was used for the longest total time? Provide the answer in hours.", "sql": "SELECT bike_number, SUM(duration) / 3600.0 AS total_hours\nFROM trips\nGROUP BY bike_number\nORDER BY total_hours DESC\nLIMIT 1;", "res": [{"cols": ["bike_number", "total_hours"], "rows": [["B00014", 7.3]]}], "finding": "Bike B00014 was in use for 7.3 hours in total, more than any other bike."}, {"t": "Q11", "k": "res", "qt": "Q11. Did registered or casual users take more round trips? A round trip has the same start and end station.", "sql": "SELECT sub_type, COUNT(*) AS round_trips\nFROM trips\nWHERE start_station = end_station\nGROUP BY sub_type\nORDER BY round_trips DESC;", "res": [{"cols": ["sub_type", "round_trips"], "rows": [["Casual", 203], ["Registered", 168]]}], "finding": "Casual riders made more round trips (203 against 168), and a larger share of their trips were round trips: 8.7% for casual riders versus 3.1% for registered riders."}, {"t": "Q12", "k": "res", "qt": "Q12. Which municipality had the most frequent station end?", "sql": "SELECT s.municipality, COUNT(*) AS total_ending_trips\nFROM trips t\nJOIN stations s ON t.end_station = s.id\nGROUP BY s.municipality\nORDER BY total_ending_trips DESC\nLIMIT 1;", "res": [{"cols": ["municipality", "total_ending_trips"], "rows": [["Boston", 6072]]}], "finding": "Boston had 6,072 trip endings, 77.4% of all trips."}, {"t": "Q13", "k": "res", "qt": "Q13. Which from and to routes are frequent, by municipality?", "sql": "SELECT ss.municipality AS from_municipality,\n       es.municipality AS to_municipality,\n       COUNT(*) AS route_popularity\nFROM trips t\nLEFT JOIN stations ss ON t.start_station = ss.id\nLEFT JOIN stations es ON t.end_station = es.id\nGROUP BY ss.municipality, es.municipality\nORDER BY route_popularity DESC\nLIMIT 5;", "res": [{"cols": ["from_municipality", "to_municipality", "route_popularity"], "rows": [["Boston", "Boston", 5377], ["Cambridge", "Cambridge", 818], ["Cambridge", "Boston", 587], ["Boston", "Cambridge", 578], ["Somerville", "Cambridge", 107]]}], "finding": "The most common route stayed within Boston (5,377 trips), followed by Cambridge to Cambridge (818 trips)."}, {"t": "Q14", "k": "res", "qt": "Q14. Which age band among registered users has the most rides? Use 10-year bands, with 70 and above as the final band.", "sql": "SELECT\n    CASE\n        WHEN (CAST(strftime('%Y', start_date) AS INTEGER) - birth_date) < 20 THEN 'Under 20'\n        WHEN (CAST(strftime('%Y', start_date) AS INTEGER) - birth_date) BETWEEN 20 AND 29 THEN '20-29'\n        WHEN (CAST(strftime('%Y', start_date) AS INTEGER) - birth_date) BETWEEN 30 AND 39 THEN '30-39'\n        WHEN (CAST(strftime('%Y', start_date) AS INTEGER) - birth_date) BETWEEN 40 AND 49 THEN '40-49'\n        WHEN (CAST(strftime('%Y', start_date) AS INTEGER) - birth_date) BETWEEN 50 AND 59 THEN '50-59'\n        WHEN (CAST(strftime('%Y', start_date) AS INTEGER) - birth_date) BETWEEN 60 AND 69 THEN '60-69'\n        ELSE '70 or above'\n    END AS age_band,\n    COUNT(*) AS ride_count\nFROM trips\nWHERE sub_type = 'Registered' AND birth_date IS NOT NULL\nGROUP BY age_band\nORDER BY ride_count DESC;", "res": [{"cols": ["age_band", "ride_count"], "rows": [["20-29", 693], ["30-39", 529], ["40-49", 292], ["50-59", 207], ["60-69", 43], ["Under 20", 20]]}], "finding": "Riders aged 20 to 29 made the most registered rides (693), followed by riders aged 30 to 39 (529)."}, {"t": "Q15", "k": "res", "qt": "Q15. What day of the week is most popular for rides, and what hour (24-hour format) is popular on that day?", "sql": "-- Part A: busiest weekday (0 = Sunday)\nSELECT CASE strftime('%w', start_date)\n         WHEN '0' THEN 'Sunday' WHEN '1' THEN 'Monday' WHEN '2' THEN 'Tuesday'\n         WHEN '3' THEN 'Wednesday' WHEN '4' THEN 'Thursday' WHEN '5' THEN 'Friday'\n         ELSE 'Saturday' END AS busiest_day,\n       strftime('%w', start_date) AS weekday_num,\n       COUNT(*) AS ride_count\nFROM trips\nGROUP BY weekday_num\nORDER BY ride_count DESC\nLIMIT 1;\n\n-- Part B: busiest hour overall\nSELECT strftime('%H', start_date) AS overall_peak_hour,\n       COUNT(*) AS overall_rides\nFROM trips\nGROUP BY overall_peak_hour\nORDER BY overall_rides DESC\nLIMIT 1;\n\n-- Part C: busiest hour on the busiest weekday (subquery)\nSELECT strftime('%w', start_date) AS week_number,\n       strftime('%H', start_date) AS peak_hour,\n       COUNT(*) AS total_rides\nFROM trips\nWHERE strftime('%w', start_date) = (\n    SELECT strftime('%w', start_date)\n    FROM trips\n    GROUP BY strftime('%w', start_date)\n    ORDER BY COUNT(*) DESC\n    LIMIT 1)\nGROUP BY week_number, peak_hour\nORDER BY total_rides DESC\nLIMIT 1;", "res": [{"cols": ["busiest_day", "weekday_num", "ride_count"], "rows": [["Friday", 5, 1210]]}, {"cols": ["overall_peak_hour", "overall_rides"], "rows": [[17, 911]]}, {"cols": ["week_number", "peak_hour", "total_rides"], "rows": [[5, 17, 152]]}], "finding": "Friday was the busiest day (1,210 rides), and 17:00 was the busiest hour overall (911 rides). On Fridays, 17:00 was also the busiest hour, with 152 rides."}, {"t": "Summary", "k": "ressum"}]},
+{name:'Café sales pipeline',tag:'Python · pandas · SQLite',repo:'https://github.com/taseenshafquat/cafe-sales-etl',
+blurb:'Dirty café data in, clean analysis-ready data out. Open it and run the Python to watch the cleaning and the dashboard build in your browser.',
+desc:'Write your explanation here: the problem, the data, what you did and what you found.\n\nA deliberately dirty 10,000-row café dataset, cleaned by a modular pandas ETL pipeline that recovers missing totals and validates every run.\n\nThe files in this window are sample rows. Replace them with your own in assets/cafe/.',
+input:'assets/cafe/before.csv',scripts:['assets/cafe/cafe_etl.py','assets/cafe/dashboard.py'],
+slides:[
+{t:'Dashboard',k:'dash',d:{file:'assets/cafe/after.csv',cat:'category',val:'total',title:'Revenue by category'}},
+{t:'Before / After',k:'ba',b:'assets/cafe/before.csv',a:'assets/cafe/after.csv'},
+{t:'ETL code',k:'file',f:'assets/cafe/cafe_etl.py'},
+{t:'Dashboard code',k:'file',f:'assets/cafe/dashboard.py'},
+{t:'Run output',k:'run'}]},
+{name:'Superstore sales dashboard',tag:'Tableau · EDA · ETL · Data modeling',
+links:[['Tableau Public ↗','https://public.tableau.com/app/profile/taseen.shafquat/viz/TabeleuDashboardDevelopmentSuperstore/Dashboard1'],['Kaggle dataset ↗','https://www.kaggle.com/datasets/vivek468/superstore-dataset-final']],
+blurb:'Superstore sales and profit analysis: EDA, ETL and data modeling, then an interactive Tableau dashboard with measures, calculated fields, a map and a story.',
+desc:'Write your explanation here: the business questions, what you found, and the decisions the dashboard supports.\n\nI used the Superstore dataset from Kaggle. I explored and prepared the data, modeled it in Tableau Public, and designed the final dashboard in Tableau Desktop with measures, calculated fields, a map and a story.',
+slides:[
+{t:'Live Tableau',k:'embed',u:'https://public.tableau.com/views/TabeleuDashboardDevelopmentSuperstore/Dashboard1?:showVizHome=no&:embed=true'},
+{t:'Process',k:'html',h:'<h3>How I built it</h3><ol class="stp"><li><b>EDA</b>Explored the Superstore dataset to understand its structure, data types and quality, and how sales, profit and discount vary across category, region and segment.</li><li><b>ETL</b>Cleaned and prepared the data for Tableau: checked types, dates, nulls and duplicates.</li><li><b>Data modeling (Tableau Public)</b>Connected the prepared data and set up fields, roles and hierarchies for the analysis.</li><li><b>Measures and calculated fields</b>Created the measures and calculated fields behind the dashboard KPIs, for example sales, profit and profit margin.</li><li><b>Map</b>Built a map to show performance by geography.</li><li><b>Story</b>Built a Tableau story that walks through the findings step by step.</li><li><b>Visualization design (Tableau Desktop)</b>Designed the layout, colours, filters and interactivity, then published the dashboard to Tableau Public.</li></ol>'},
+{t:'Screenshot',k:'file',f:'assets/superstore/dashboard.png'},
+{t:'Dataset',k:'html',h:'<h3>Dataset</h3><p>Source: Superstore Dataset by vivek468 on Kaggle. This site links to the dataset instead of hosting a copy, so check its licence before reusing the data.</p><p><a class="btn main" href="https://www.kaggle.com/datasets/vivek468/superstore-dataset-final" target="_blank" rel="noopener">Open the dataset on Kaggle ↗</a></p>'}]},
+{name:'Supply chain sales dashboard',tag:'Power BI · ETL · Data modeling',
+blurb:'The Power BI sales report rebuilt for the web: $37.11M in sales and $21.79M in profit. Click any chart to filter the others, like in Power BI.',
+desc:'Write your explanation here: the business questions, what you found, and what the dashboard helps decide.\n\nBuilt in Power BI from a sales dataset of 35,151 transactions from 2021 to 2023 across 6 countries, 11 brands and 8 product categories: $37.11M in sales and $21.79M in profit. The live dashboard on this page follows the Power BI report: the same seven cards and six visuals, the same colours, and the same MoM % logic. The recording, the PDF, the .pbix and the Excel data are in this window too.',
+slides:[
+{t:'Live dashboard',k:'bi',d:{file:'assets/supplychainsalesdataset/sales_rows.csv'}},
+{t:'Advanced analysis',k:'adv',d:{file:'assets/supplychainsalesdataset/sales_rows.csv'}},
+{t:'Screen recording',k:'file',f:'assets/supplychainsalesdataset/screen-recording.mp4'},
+{t:'Power BI PDF',k:'file',f:'assets/supplychainsalesdataset/Supply Chain- Sales Data Vizualization.pdf'},
+{t:'Data model',k:'html',h:'<h3>Data model</h3><p class="mu">The Power BI model has three tables: Company, Product and Sales. The year, quarter and month in the report come from the date in Sales.</p><ol class="stp"><li><b>Sales (35,151 rows in the Excel source)</b>The fact table: country, class, date, sales amount and profit, plus ProdID and brand name that connect it to the other two tables.</li><li><b>Product (2,516 rows)</b>Product ID, category and sub category: 8 categories and 32 sub categories.</li><li><b>Company (11 rows)</b>Brand name and manufacturer. The MoM % measure is stored in this table.</li></ol><h3>Report page</h3><p>Seven cards (brands, manufacturers, categories, products, sub categories, sales and profit), a column chart by year and quarter, a ribbon chart by country and year, a donut by class, a treemap by brand, a bar chart by category and a month table with MoM %.</p>'},
+{t:'Power BI file',k:'file',f:'assets/supplychainsalesdataset/Week_1_Dashboard_ETL.pbix'},
+{t:'Excel data',k:'file',f:'assets/supplychainsalesdataset/10__Dashboard_Data_.xlsx'}]},
+{name:'Sales dashboard (Power BI)',tag:'Power BI',
+blurb:'A second Power BI sales dashboard. Watch the interactivity demo and download the .pbix to explore it in Power BI Desktop.',
+desc:'Write your explanation here: the data, the business questions, the visuals you built and what the dashboard shows.\n\nThe recording shows the filters and charts reacting to clicks. The .pbix opens in Power BI Desktop.',
+slides:[
+{t:'Interactivity demo',k:'file',f:'assets/sales dashboard power Bi/Sales dashboard interactivity.mp4'},
+{t:'Power BI file',k:'file',f:'assets/sales dashboard power Bi/Final 1B.pbix'}]},
+{name:'Sales Performance Tracker',tag:'Excel · Dashboard',
+blurb:'An Excel sales dashboard. Open the workbook here and browse every sheet.',
+desc:'Write your explanation here: what the Excel dashboard tracks, which formulas, pivot tables, slicers or charts you used, and what it helps decide.',
+slides:[
+{t:'Excel workbook',k:'file',f:'assets/excel data/Sales_Performance_Tracker.xlsx'},
+{t:'Dashboard screenshot',k:'file',f:'assets/excel data/dashboard.png'}]}
+];
+var $=function(i){return document.getElementById(i)},cache={},cur,idx=0,tk=0,sel,drawFn,pyP,busy;
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function get(u){return cache[u]||(cache[u]=fetch(u).then(function(r){if(!r.ok)throw 0;return r.text()}))}
+function csv(t){var rows=[],row=[],f='',q=0,i,c;for(i=0;i<t.length;i++){c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=0}else f+=c}else if(c=='"')q=1;else if(c==','){row.push(f);f=''}else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;row.push(f);f='';rows.push(row);row=[]}else f+=c}if(f!==''||row.length){row.push(f);rows.push(row)}return rows.filter(function(r){return r.length>1})}
+function tbl(r,n){r=r.slice(0,n||41);return'<div class="tw"><table><thead><tr>'+r[0].map(function(h){return'<th>'+esc(h)+'</th>'}).join('')+'</tr></thead><tbody>'+r.slice(1).map(function(x){return'<tr>'+x.map(function(v){return v===''?'<td class="nu">—</td>':'<td>'+esc(v)+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table></div>'}
+function has(u){return location.protocol=='file:'?Promise.resolve(true):fetch(encodeURI(u),{method:'HEAD'}).then(function(r){return r.ok},function(){return false})}
+function miss(u){return location.protocol=='file:'?'<p class="mu">This file cannot be read when the page is opened straight from a folder. Run <code>python -m http.server 8000</code> inside the data-portfolio folder and open <code>localhost:8000</code>, or use your live link.</p>':'<p class="mu">File not found. Add it at <code>'+esc(u)+'</code></p>'}
+var wbs={};
+function xl(){return window.XLSX?Promise.resolve():new Promise(function(ok,no){var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+function xtab(u,name){var w=wbs[u],a=XLSX.utils.sheet_to_json(w.Sheets[name],{header:1,raw:false,defval:''}),tot=a.length,cols=Math.min(30,Math.max.apply(null,a.slice(0,50).map(function(r){return r.length}).concat([0])));
+ a=a.slice(0,101).map(function(r){return r.slice(0,cols)});
+ return'<div class="xs">'+w.SheetNames.map(function(n){return'<button data-sh="'+esc(n)+'" aria-pressed="'+(n==name)+'">'+esc(n)+'</button>'}).join('')+'</div>'+(a.length>1?tbl(a,101):'<p class="mu">This sheet is empty.</p>')+'<p class="mu">Showing '+Math.min(100,Math.max(tot-1,0)).toLocaleString()+' of '+Math.max(tot-1,0).toLocaleString()+' rows'+(cols==30?' and the first 30 columns':'')+'. Download the file to see everything.</p>'}
+function view(u){var e=u.split('.').pop().toLowerCase(),n=esc(encodeURI(u)),nm=esc(u.split('/').pop());
+ if(/^(csv|py|sql|txt|md)$/.test(e))return get(u).then(function(t){return e=='csv'?tbl(csv(t)):'<pre><code>'+esc(t)+'</code></pre>'},function(){return miss(u)});
+ if(/^(png|jpe?g|gif|webp|svg)$/.test(e))return Promise.resolve('<img class="im" src="'+n+'" alt="'+nm+'" onerror="this.replaceWith(document.createTextNode(\'File not found: \'+this.alt))">');
+ if(/^(mp4|webm)$/.test(e))return has(u).then(function(ok){return ok?'<video class="vd" controls preload="metadata" playsinline src="'+n+'"></video>':miss(u)});
+ if(/^(pdf|html)$/.test(e))return has(u).then(function(ok){return ok?'<iframe class="fr" src="'+n+'" title="'+nm+'"></iframe><p class="mu">If it does not appear, <a href="'+n+'" target="_blank" rel="noopener">open it in a new tab</a>.</p>':miss(u)});
+ if(/^xlsx?$/.test(e)){if(location.protocol=='file:')return Promise.resolve(miss(u));return has(u).then(function(ok){if(!ok)return miss(u);return xl().then(function(){return fetch(encodeURI(u))}).then(function(r){return r.arrayBuffer()}).then(function(b){wbs[u]=XLSX.read(b,{type:'array',cellDates:true});return'<div class="xv" data-u="'+esc(u)+'"><div>'+xtab(u,wbs[u].SheetNames[0])+'</div></div><p><a class="btn" href="'+n+'" download>Download '+nm+'</a></p>'}).catch(function(){return'<p class="mu">The Excel viewer could not open this file.</p><p><a class="btn" href="'+n+'" download>Download '+nm+'</a></p>'})})}
+ return has(u).then(function(ok){return ok?'<p>This file type cannot open in a browser.</p><p><a class="btn" href="'+n+'" download>Download '+nm+'</a></p>':miss(u)})}
+function lb(u){$('lb').hidden=false;$('lt').innerHTML='<p class="mu">Loading…</p>';view(u).then(function(h){$('lt').innerHTML='<p class="mu">'+esc(u)+' · <a href="'+esc(encodeURI(u))+'" download>Download</a></p>'+h})}
+function dash(d,st,t){get(d.file).then(function(x){if(t!=tk)return;var r=csv(x),H=r[0],ci=H.indexOf(d.cat),vi=H.indexOf(d.val),rows=r.slice(1);sel=null;
+  drawFn=function(k){if(k!==undefined)sel=sel===k?null:k;
+   var S={},use=sel?rows.filter(function(z){return z[ci]==sel}):rows,tot=0,ks,mx;
+   rows.forEach(function(z){S[z[ci]]=(S[z[ci]]||0)+(parseFloat(z[vi])||0)});
+   use.forEach(function(z){tot+=parseFloat(z[vi])||0});
+   ks=Object.keys(S).sort(function(a,b){return S[b]-S[a]});mx=S[ks[0]]||1;
+   st.innerHTML='<h3>'+esc(d.title)+'</h3><div class="kp"><div><b>'+tot.toFixed(2)+'</b>Total'+(sel?' · '+esc(sel):'')+'</div><div><b>'+use.length+'</b>Rows</div><div><b>'+(use.length?(tot/use.length).toFixed(2):'0')+'</b>Average</div></div>'+
+   ks.map(function(k){return'<button class="bar" data-k="'+esc(k)+'" aria-pressed="'+(k==sel)+'"><span>'+esc(k)+'</span><i style="width:'+(S[k]/mx*100)+'%"></i><em>'+S[k].toFixed(2)+'</em></button>'}).join('')+
+   '<p class="mu">Tap a bar to filter the table. Tap it again to clear.</p>'+tbl([H].concat(use))};
+  drawFn()},function(){if(t==tk)st.innerHTML=miss(d.file)})}
+
+function fmtN(v){return typeof v=='number'?v.toLocaleString('en-US',{maximumFractionDigits:1}):(v==null?'—':v)}
+function barChart(T){
+ var h=T[0],rows=T.slice(1,16);if(!rows.length)return'';
+ var txt=[],num=-1;
+ h.forEach(function(c,i){if(typeof rows[0][i]=='number')num=i;else txt.push(i)});
+ if(num<0)return'';
+ if(!txt.length)return'<div class="hb-kpis">'+h.map(function(c,j){return'<div class="hb-kpi"><b>'+fmtN(rows[0][j])+'</b><span>'+esc(c)+'</span></div>'}).join('')+'</div>';
+ var mx=Math.max.apply(null,rows.map(function(r){return r[num]||0}))||1;
+ return'<div class="hb-bars">'+rows.map(function(r){var lab=txt.map(function(i){return r[i]}).join(' · ');return'<div class="hb-row"><span>'+esc(lab)+'</span><div class="hb-track"><i style="width:'+((r[num]||0)/mx*100).toFixed(1)+'%"></i></div><b>'+fmtN(r[num])+'</b></div>'}).join('')+'</div>';
+}
+
+function resSlide(s,st){
+ var h='<h3>'+esc(s.qt)+'</h3><pre class="hb-code"><code>'+esc(s.sql)+'</code></pre>';
+ if(!s.res.length)h+='<p class="mu">Result not added yet.</p>';
+ s.res.forEach(function(R,i){
+  var T=[R.cols].concat(R.rows);
+  h+='<div class="hb-res">'+(s.res.length>1?'<h4>Result '+(i+1)+'</h4>':'')+barChart(T)+tbl(T)+'</div>';
+ });
+ h+='<p class="hb-find"><b>Finding:</b> '+esc(s.finding||'Add the finding after reviewing the result.')+'</p>';
+ st.innerHTML=h;
+}
+function resSummary(st){
+ var items=cur.slides.filter(function(x){return x.k=='res'}).map(function(x){
+  return'<li><b>'+esc(x.t)+'</b> '+esc(x.finding||'Finding pending.')+'</li>';
+ });
+ st.innerHTML='<h3>Summary of findings</h3><ol class="hb-sum">'+items.join('')+'</ol>';
+}
+
+function go(n){var s,st=$('st'),t=++tk;drawFn=null;biFn=null;st.classList.remove('zs');
+ if(!cur.slides.length){st.innerHTML='<p class="mu">Nothing to show yet. This project is still in progress.</p>';return}
+ idx=(n+cur.slides.length)%cur.slides.length;s=cur.slides[idx];
+ [].forEach.call(document.querySelectorAll('.th'),function(b,i){b.setAttribute('aria-pressed',i==idx)});
+ var dl=$('dl');if(dl){if(s.f){dl.href=s.f;dl.hidden=false}else dl.hidden=true}
+ st.scrollTop=0;
+ if(s.k=='dash')dash(s.d,st,t);
+ else if(s.k=='ba'){st.innerHTML='<p class="mu">Loading…</p>';Promise.all([view(s.b),view(s.a)]).then(function(h){if(t==tk)st.innerHTML='<div class="ba"><figure><figcaption>Before</figcaption>'+h[0]+'</figure><figure><figcaption>After</figcaption>'+h[1]+'</figure></div>'})}
+ else if(s.k=='run')st.innerHTML=cur.out||'<h3>Run the code</h3><p class="mu">Press the Run the code button under the viewer. Your browser will run the cleaning script, then the dashboard script, and show every result here.</p>';
+ else if(s.k=='bi'){st.innerHTML='<p class="mu">Loading…</p>';bi(s,st,t)}
+ else if(s.k=='adv'){st.innerHTML='<p class="mu">Loading…</p>';adv(s,st,t)}
+ else if(s.k=='html')st.innerHTML=s.h;
+ else if(s.k=='res')resSlide(s,st);
+ else if(s.k=='ressum')resSummary(st);
+ else if(s.k=='embed')embed(s,st);
+ else{st.innerHTML='<p class="mu">Loading…</p>';view(s.f).then(function(h){if(t==tk)st.innerHTML='<h3>'+esc(s.t)+'</h3>'+h})}}
+var zs=1,zW=1400,zH=900,biFn;
+function zset(v){var f=$('zf'),i=$('zi');if(!f)return;zs=Math.max(.25,Math.min(2,v));f.style.width=zW*zs+'px';f.style.height=zH*zs+'px';i.style.transform='scale('+zs+')';$('zr').value=Math.round(zs*100);$('zl').textContent=Math.round(zs*100)+'%'}
+function zfit(){var v=$('zv');if(v)zset(Math.min(1,(v.clientWidth-4)/zW))}
+function embed(s,st){
+ if(!s.u){st.innerHTML='<h3>Live embed</h3><p class="mu">Paste your Power BI or Tableau Public embed link into the u field of this slide in index.html. Set w and h to the width and height of the embed.</p>';return}
+ zW=s.w||1400;zH=s.h||900;st.classList.add('zs');
+ st.innerHTML='<div class="zv" id="zv"><div id="zf"><iframe id="zi" src="'+esc(s.u)+'" allowfullscreen title="'+esc(s.t)+'" style="width:'+zW+'px;height:'+zH+'px"></iframe></div></div>'+
+ '<div class="zb"><span aria-hidden="true">🔍</span><button data-z="-" aria-label="Zoom out">−</button><input type="range" id="zr" min="25" max="200" step="5" aria-label="Zoom"><button data-z="+" aria-label="Zoom in">+</button><b id="zl"></b><button data-z="fit">Fit</button><button data-z="fs" aria-label="Full screen">⛶</button></div>';
+ requestAnimationFrame(zfit)}
+function bi(s,st,t){get(s.d.file).then(function(x){if(t!=tk)return;
+ var r=csv(x);r.shift();
+ var R=r.map(function(a){var ym=+a[0],y=Math.floor(ym/100),m=ym%100,q=Math.ceil(m/3);return{y:y,m:m,yq:y+' Q'+q,mo:String(m),c:a[1],b:a[2],k:a[3],g:a[4],sc:a[5],p:a[6],s:+a[7],f:+a[8]}}),
+ DIM=['yq','mo','c','k','b','g'],F={yq:[],mo:[],c:[],k:[],b:[],g:[]},
+ PAL=['#118DFF','#12239E','#E66C37','#6B007B','#E044A7','#744EC2','#D9B300','#D64550','#197278','#1AAB40','#15C6F4'],
+ MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+ function uq(f){var m={};R.forEach(function(o){m[o[f]]=1});return Object.keys(m)}
+ function by(rs,f,v){var m={};rs.forEach(function(o){m[o[f]]=(m[o[f]]||0)+o[v]});return m}
+ function top(f){var m=by(R,f,'s');return Object.keys(m).sort(function(a,b){return m[b]-m[a]})}
+ var YQ=uq('yq').sort(),Ys=uq('y').sort(),CC=uq('c').sort(),GS=top('g'),KS=uq('k').sort(),BN=uq('b').sort();
+ function pass(o,ex){for(var i=0;i<6;i++){var d=DIM[i];if(d!=ex&&F[d].length&&F[d].indexOf(o[d])<0)return false}return true}
+ function sub(ex){return R.filter(function(o){return pass(o,ex)})}
+ function nd(o){return F.c.concat(F.k,F.b,F.g).length==0||(!F.c.length||F.c.indexOf(o.c)>=0)&&(!F.k.length||F.k.indexOf(o.k)>=0)&&(!F.b.length||F.b.indexOf(o.b)>=0)&&(!F.g.length||F.g.indexOf(o.g)>=0)}
+ function sum(rs,f){var a=0;rs.forEach(function(o){a+=o[f]});return a}
+ function money(v){return v>=1e6?'$'+(v/1e6).toFixed(2)+'M':v>=1e3?'$'+(v/1e3).toFixed(1)+'K':'$'+Math.round(v)}
+ function ax(v){return'$'+(+(v/1e6).toFixed(2))+'M'}
+ function cnt(n){return n>=1000?(n/1000).toFixed(3)+'K':String(n)}
+ function dm(d,v){return F[d].length&&F[d].indexOf(v)<0?'dim':''}
+ function bcol(b){return PAL[BN.indexOf(b)%11]}
+ function kcol(k){return{Deluxe:'#118DFF',Economy:'#12239E',Regular:'#E66C37'}[k]||PAL[KS.indexOf(k)%11]}
+ function ticks(mx){if(!(mx>0))return{top:1,l:[0,1]};var raw=mx/4,mg=Math.pow(10,Math.floor(Math.log10(raw))),sp=[1,2,5,10].map(function(f){return f*mg}).filter(function(z){return z>=raw})[0],tp=Math.ceil(mx/sp-1e-9)*sp,l=[];for(var v=0;v<=tp+1e-9;v+=sp)l.push(v);return{top:tp,l:l}}
+ function sq(it,W,H){var tot=0,out=[],x=0,y=0,w=W,h=H,row=[],i=0,sc;it.forEach(function(z){tot+=z.v});sc=W*H/tot;
+  var A=it.map(function(z){return{k:z.k,v:z.v,a:z.v*sc}});
+  function worst(rw,sd){var s=0,mx=0,mn=1e18;rw.forEach(function(z){s+=z.a;mx=Math.max(mx,z.a);mn=Math.min(mn,z.a)});return Math.max(sd*sd*mx/(s*s),s*s/(sd*sd*mn))}
+  function lay(rw){var s=0,c;rw.forEach(function(z){s+=z.a});
+   if(w>=h){var cw=s/h;c=y;rw.forEach(function(z){var rh=z.a/cw;out.push({k:z.k,v:z.v,x:x,y:c,w:cw,h:rh});c+=rh});x+=cw;w-=cw}
+   else{var rh2=s/w;c=x;rw.forEach(function(z){var rw2=z.a/rh2;out.push({k:z.k,v:z.v,x:c,y:y,w:rw2,h:rh2});c+=rw2});y+=rh2;h-=rh2}}
+  while(i<A.length){var sd=Math.min(w,h),c2=A[i];if(!row.length||worst(row.concat([c2]),sd)<=worst(row,sd)){row.push(c2);i++}else{lay(row);row=[]}}
+  if(row.length)lay(row);return out}
+ function ttl(a,b){return'<h4>'+a+'<small>'+b+'</small></h4>'}
+ function grid(T,L,W,Tp,ph){return T.l.map(function(v){var y=Tp+ph-v/T.top*ph;return'<line x1="'+L+'" x2="'+(W-8)+'" y1="'+y+'" y2="'+y+'" stroke="#edebe9"/><text x="'+(L-6)+'" y="'+(y+4)+'" text-anchor="end" font-size="11" fill="#605e5c">'+ax(v)+'</text>'}).join('')}
+ function colChart(){var m=by(sub('yq'),'yq','s'),mx=Math.max.apply(null,YQ.map(function(k){return m[k]||0})),T=ticks(mx),W=400,H=250,L=40,Tp=8,ph=H-60-Tp,bw=(W-L-8)/YQ.length,o=grid(T,L,W,Tp,ph);
+  YQ.forEach(function(k,i){var v=m[k]||0,h=v/T.top*ph;o+='<rect class="'+dm('yq',k)+'" data-d="yq" data-v="'+k+'" x="'+(L+i*bw+bw*.225)+'" y="'+(Tp+ph-h)+'" width="'+(bw*.55)+'" height="'+h+'" fill="#118DFF"><title>'+k+': '+money(v)+'</title></rect><text x="'+(L+i*bw+bw/2)+'" y="'+(Tp+ph+16)+'" text-anchor="middle" font-size="11" fill="#605e5c">Qtr '+k.slice(-1)+'</text>'});
+  Ys.forEach(function(y,i){o+='<text x="'+(L+(i*4+2)*bw)+'" y="'+(Tp+ph+32)+'" text-anchor="middle" font-size="11" fill="#605e5c">'+y+'</text>'});
+  return'<section class="pbc">'+ttl('Sum of Sales Amount','by Year and Quarter')+'<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Sales by year and quarter">'+o+'</svg></section>'}
+ function ribbon(){var rs=sub('c'),cm={},W=400,H=250,L=40,Tp=8,ph=H-70-Tp,bd=(W-L-8)/CC.length,cw=bd*.5,pos={},o,mx;
+  CC.forEach(function(c){cm[c]={t:0}});rs.forEach(function(q){var z=cm[q.c];z[q.y]=(z[q.y]||0)+q.s;z.t+=q.s});
+  mx=Math.max.apply(null,CC.map(function(c){return cm[c].t}));var T=ticks(mx);o=grid(T,L,W,Tp,ph);
+  CC.forEach(function(c,i){var z=cm[c],ord=Ys.slice().sort(function(a,b){return(z[b]||0)-(z[a]||0)}),y0=Tp+ph-z.t/T.top*ph;pos[c]={x:L+i*bd+(bd-cw)/2,s:{}};ord.forEach(function(y){var h=(z[y]||0)/T.top*ph;pos[c].s[y]={a:y0,b:y0+h};y0+=h})});
+  CC.forEach(function(c,i){if(i==CC.length-1)return;var p=pos[c],q=pos[CC[i+1]];Ys.forEach(function(y,yi){var s1=p.s[y],s2=q.s[y],x1=p.x+cw,x2=q.x,m=(x1+x2)/2;o+='<path d="M'+x1+' '+s1.a+'C'+m+' '+s1.a+' '+m+' '+s2.a+' '+x2+' '+s2.a+'L'+x2+' '+s2.b+'C'+m+' '+s2.b+' '+m+' '+s1.b+' '+x1+' '+s1.b+'Z" fill="'+PAL[yi]+'" opacity=".55"/>'})});
+  CC.forEach(function(c,i){var p=pos[c],w=c.split(' ');o+='<g class="'+dm('c',c)+'" data-d="c" data-v="'+esc(c)+'">';Ys.forEach(function(y,yi){var s=p.s[y];o+='<rect x="'+p.x+'" y="'+s.a+'" width="'+cw+'" height="'+Math.max(0,s.b-s.a)+'" fill="'+PAL[yi]+'"><title>'+esc(c)+' '+y+': '+money(cm[c][y]||0)+'</title></rect>'});
+   o+='<rect x="'+(L+i*bd)+'" y="'+(Tp+ph+2)+'" width="'+bd+'" height="34" fill="transparent"/></g>';
+   w.forEach(function(ln,j){o+='<text x="'+(L+i*bd+bd/2)+'" y="'+(Tp+ph+16+j*13)+'" text-anchor="middle" font-size="11" fill="#605e5c">'+esc(ln)+'</text>'})});
+  Ys.forEach(function(y,i){o+='<circle cx="'+(105+i*70)+'" cy="'+(H-14)+'" r="5" fill="'+PAL[i]+'"/><text x="'+(115+i*70)+'" y="'+(H-10)+'" font-size="11" fill="#605e5c">'+y+'</text>'});
+  return'<section class="pbc">'+ttl('Sum of Sales Amount','by Country and Year')+'<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Sales by country and year">'+o+'</svg></section>'}
+ function donut(){var m=by(sub('k'),'k','s'),kt=0,cx=185,cy=122,rr=62,C=2*Math.PI*rr,cum=0,o='';KS.forEach(function(k){kt+=m[k]||0});
+  KS.forEach(function(k){var v=m[k]||0,len=kt?v/kt*C:0;o+='<circle class="'+dm('k',k)+'" data-d="k" data-v="'+esc(k)+'" cx="'+cx+'" cy="'+cy+'" r="'+rr+'" fill="none" stroke="'+kcol(k)+'" stroke-width="22" stroke-dasharray="'+len+' '+(C-len)+'" stroke-dashoffset="'+(-cum)+'" transform="rotate(-90 '+cx+' '+cy+')"><title>'+esc(k)+': '+money(v)+'</title></circle>';
+   if(v>0){var a=(cum+len/2)/C*2*Math.PI,lx=cx+Math.sin(a)*(rr+26),ly=cy-Math.cos(a)*(rr+26);o+='<text x="'+lx+'" y="'+(ly+3)+'" text-anchor="'+(lx>cx?'start':'end')+'" font-size="10" fill="#605e5c">'+money(v)+' ('+(v/kt*100).toFixed(2)+'%)</text>'}cum+=len});
+  o+='<text x="'+cx+'" y="'+(cy+7)+'" text-anchor="middle" font-size="20" fill="#252423" style="pointer-events:none">'+money(kt)+'</text>';
+  KS.forEach(function(k,i){o+='<circle cx="'+(95+i*85)+'" cy="246" r="5" fill="'+kcol(k)+'"/><text x="'+(105+i*85)+'" y="250" font-size="11" fill="#605e5c">'+esc(k)+'</text>'});
+  return'<section class="pbc">'+ttl('Sum of Sales Amount','by Class')+'<svg viewBox="0 0 360 262" role="img" aria-label="Sales by class">'+o+'</svg></section>'}
+ function treemap(){var m=by(sub('b'),'b','s'),it=Object.keys(m).filter(function(b){return m[b]>0}).map(function(b){return{k:b,v:m[b]}}).sort(function(a,b){return b.v-a.v}),W=440,H=250,o=it.length?sq(it,W,H):[];
+  return'<section class="pbc">'+ttl('Sum of Sales Amount','by Brand Name')+'<div class="tmw">'+o.map(function(z){return'<button class="'+dm('b',z.k)+'" data-d="b" data-v="'+esc(z.k)+'" title="'+esc(z.k)+': '+money(z.v)+'" style="left:'+(z.x/W*100)+'%;top:'+(z.y/H*100)+'%;width:'+(z.w/W*100)+'%;height:'+(z.h/H*100)+'%;background:'+bcol(z.k)+'"><span>'+esc(z.k)+'</span></button>'}).join('')+'</div><div class="lgn">'+BN.map(function(b){return'<span><u style="background:'+bcol(b)+'"></u>'+esc(b)+'</span>'}).join('')+'</div></section>'}
+ function bars(){var m=by(sub('g'),'g','s'),mx=Math.max.apply(null,GS.map(function(g){return m[g]||0})),T=ticks(mx),W=400,H=250,L=176,Tp=6,pw=W-L-14,rh=(H-40)/GS.length,o='';
+  T.l.forEach(function(v){var x=L+v/T.top*pw;o+='<line x1="'+x+'" x2="'+x+'" y1="'+Tp+'" y2="'+(H-30)+'" stroke="#edebe9"/><text x="'+x+'" y="'+(H-12)+'" text-anchor="middle" font-size="11" fill="#605e5c">'+ax(v)+'</text>'});
+  GS.forEach(function(g,i){var v=m[g]||0,y=Tp+i*rh;o+='<g class="'+dm('g',g)+'" data-d="g" data-v="'+esc(g)+'"><rect x="0" y="'+y+'" width="'+W+'" height="'+rh+'" fill="transparent"/><text x="'+(L-8)+'" y="'+(y+rh/2+4)+'" text-anchor="end" font-size="11" fill="#605e5c">'+esc(g)+'</text><rect x="'+L+'" y="'+(y+rh*.2)+'" width="'+(v/T.top*pw)+'" height="'+(rh*.6)+'" fill="#118DFF"><title>'+esc(g)+': '+money(v)+'</title></rect></g>'});
+  return'<section class="pbc">'+ttl('Sum of Sales Amount','by Category')+'<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Sales by category">'+o+'</svg></section>'}
+ function table(){var ND={},rs=R.filter(nd),cal=[],tot=0,ptot=0,mx=0,rows=[],i,m,y;
+  rs.forEach(function(o){var k=o.y*100+o.m;ND[k]=(ND[k]||0)+o.s});
+  function ctx(yy,mm){return!F.yq.length||F.yq.indexOf(yy+' Q'+Math.ceil(mm/3))>=0}
+  function pk(yy,mm){return mm==1?(yy-1)*100+12:yy*100+mm-1}
+  for(m=1;m<=12;m++){var cur=0,prev=0;Ys.forEach(function(yy){yy=+yy;if(ctx(yy,m)){cur+=ND[yy*100+m]||0;prev+=ND[pk(yy,m)]||0}});tot+=cur;ptot+=prev;mx=Math.max(mx,cur);rows.push({m:m,c:cur,g:prev?(cur-prev)/prev*100:null})}
+  function arr(g){if(g===null)return'';var c=g>=40?['↑','#2e9e44']:g>=15?['↗','#c98a00']:g>=0?['→','#c98a00']:g>-15?['↘','#c98a00']:['↓','#c4262e'];return'<i style="color:'+c[1]+'">'+c[0]+'</i>'}
+  var h=rows.map(function(z){return'<tr class="'+dm('mo',String(z.m))+'" data-d="mo" data-v="'+z.m+'"><td>'+MN[z.m-1]+'</td><td><div class="db"><b style="width:'+(mx?z.c/mx*100:0)+'%"></b></div></td><td class="mm">'+arr(z.g)+(z.g===null?'—':z.g.toFixed(2)+'%')+'</td></tr>'}).join(''),tg=ptot?(tot-ptot)/ptot*100:null;
+  return'<section class="pbc pbt"><table><colgroup><col style="width:30%"><col style="width:40%"><col style="width:30%"></colgroup><thead><tr><th>Month</th><th>Sum of Sales Amount</th><th>MoM%</th></tr></thead><tbody>'+h+'</tbody><tfoot><tr><td>Total</td><td>$'+tot.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+'</td><td class="mm">'+(tg===null?'—':tg.toFixed(2)+'%')+'</td></tr></tfoot></table></section>'}
+ function nm(d,v){return d=='mo'?MN[v-1]:v}
+ function draw(){var sc=st.scrollTop,all=sub(),act=[],d,h,u=function(f){var m={};all.forEach(function(o){m[o[f]]=1});return Object.keys(m).length};
+  DIM.forEach(function(d){F[d].forEach(function(v){act.push(nm(d,v))})});
+  var kp=[['Total Brands',u('b')],['Total Manufacturers',u('b')],['Total Categories',u('g')],['Total Products',cnt(u('p'))],['Total Sub Categories',u('sc')],['Total Sales',money(sum(all,'s'))],['Total Profit',money(sum(all,'f'))]];
+  h='<div class="pb"><div class="pbn"><span>'+(act.length?'Filtered by: '+act.map(esc).join(', '):'Click any bar, slice, tile or row to filter the other visuals. Click it again to clear.')+'</span>'+(act.length?'<button class="lnk" data-d="clear">Clear filters</button>':'')+'</div>'+
+  '<div class="pbk">'+kp.map(function(k){return'<div><span>'+k[0]+'</span><b>'+k[1]+'</b></div>'}).join('')+'</div>'+
+  '<div class="pbg">'+colChart()+ribbon()+donut()+'</div><div class="pbg">'+treemap()+bars()+table()+'</div></div>';
+  st.innerHTML=h;st.scrollTop=sc}
+ biFn=function(d,v){if(d=='clear'){for(var k in F)F[k]=[]}else if(F[d]){var i=F[d].indexOf(v);if(i<0)F[d].push(v);else F[d].splice(i,1)}draw()};
+ draw()},function(){if(t==tk)st.innerHTML=miss(s.d.file)})}
+function adv(s,st,t){get(s.d.file).then(function(x){if(t!=tk)return;
+ var r=csv(x);r.shift();
+ var R=r.map(function(a){var ym=+a[0];return{y:Math.floor(ym/100),m:ym%100,k:a[3],g:a[4],sc:a[5],s:+a[7],f:+a[8]}}),
+ MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],met='s',pr=0;
+ function by(rs,f,v){var m={};rs.forEach(function(o){m[o[f]]=(m[o[f]]||0)+o[v]});return m}
+ function keys(m){return Object.keys(m).sort(function(a,b){return m[b]-m[a]})}
+ function money(v){var a=Math.abs(v),z=a>=1e6?(a/1e6).toFixed(2)+'M':a>=1e3?(a/1e3).toFixed(1)+'K':String(Math.round(a));return(v<0?'-$':'$')+z}
+ function sign(v){return(v>0?'+':'')+money(v)}
+ function ax(v){return'$'+(+(v/1e6).toFixed(2))+'M'}
+ function ticks(mx){if(!(mx>0))return{top:1,l:[0,1]};var raw=mx/4,mg=Math.pow(10,Math.floor(Math.log10(raw))),sp=[1,2,5,10].map(function(f){return f*mg}).filter(function(z){return z>=raw})[0],tp=Math.ceil(mx/sp-1e-9)*sp,l=[];for(var v=0;v<=tp+1e-9;v+=sp)l.push(v);return{top:tp,l:l}}
+ var Ys=Object.keys(by(R,'y','s')).sort();
+ function ttl(a,b){return'<h4>'+a+'<small>'+b+'</small></h4>'}
+ function insights(){var T=0,cat=by(R,'g','s'),ck=keys(cat),yq=by(R.map(function(o){return{q:o.y+' Q'+Math.ceil(o.m/3),s:o.s}}),'q','s'),qk=keys(yq),ys=by(R,'y','s'),y0=ys[Ys[0]],y1=ys[Ys[Ys.length-1]],sc=by(R,'sc','s'),sk=keys(sc),c=0,n80=0,kc=by(R,'k','s'),kf=by(R,'k','f'),mk,g=(y1-y0)/y0*100,i;
+  R.forEach(function(o){T+=o.s});
+  for(i=0;i<sk.length;i++){c+=sc[sk[i]];if(c/T>=.8){n80=i+1;break}}
+  mk=Object.keys(kc).sort(function(a,b){return kf[b]/kc[b]-kf[a]/kc[a]})[0];
+  return['<b>'+ck[0]+'</b> is the biggest category: '+money(cat[ck[0]])+' ('+(cat[ck[0]]/T*100).toFixed(0)+'% of all sales).',
+  'The strongest quarter is <b>'+qk[0]+'</b> ('+money(yq[qk[0]])+') and the weakest is <b>'+qk[qk.length-1]+'</b> ('+money(yq[qk[qk.length-1]])+').',
+  'Sales went from '+money(y0)+' in '+Ys[0]+' to '+money(y1)+' in '+Ys[Ys.length-1]+' ('+(g>=0?'+':'')+g.toFixed(1)+'%).',
+  '<b>'+n80+' of '+sk.length+'</b> sub categories bring in 80% of sales.',
+  'The <b>'+mk+'</b> class has the highest profit margin ('+(kf[mk]/kc[mk]*100).toFixed(1)+'%).']}
+ function pareto(){var m=by(R,'sc',met),ks=keys(m),T=0,n=ks.length,W=620,H=280,L=46,Rg=40,Tp=12,ph=200,bw=(W-L-Rg)/n,T2,o,cum=0,pts=[],n80=0,y80,xm;
+  ks.forEach(function(k){T+=m[k]});T2=ticks(m[ks[0]]);
+  o=T2.l.map(function(v){var y=Tp+ph-v/T2.top*ph;return'<line x1="'+L+'" x2="'+(W-Rg)+'" y1="'+y+'" y2="'+y+'" stroke="#edebe9"/><text x="'+(L-6)+'" y="'+(y+4)+'" text-anchor="end" font-size="10" fill="#605e5c">'+ax(v)+'</text>'}).join('');
+  [0,.25,.5,.75,1].forEach(function(p){o+='<text x="'+(W-Rg+6)+'" y="'+(Tp+ph-p*ph+4)+'" font-size="10" fill="#605e5c">'+Math.round(p*100)+'%</text>'});
+  ks.forEach(function(k,i){var v=m[k],h=v/T2.top*ph;cum+=v;if(!n80&&cum/T>=.8)n80=i+1;
+   o+='<rect x="'+(L+i*bw+bw*.15)+'" y="'+(Tp+ph-h)+'" width="'+(bw*.7)+'" height="'+h+'" fill="'+(!n80||i<n80?'#118DFF':'#a9d4ff')+'"><title>'+esc(k)+': '+money(v)+' · cumulative '+(cum/T*100).toFixed(1)+'%</title></rect>';
+   pts.push((L+i*bw+bw/2)+','+(Tp+ph-cum/T*ph))});
+  y80=Tp+ph-.8*ph;xm=L+n80*bw;
+  o+='<polyline points="'+pts.join(' ')+'" fill="none" stroke="#12239E" stroke-width="2"/><line x1="'+L+'" x2="'+(W-Rg)+'" y1="'+y80+'" y2="'+y80+'" stroke="#c4262e" stroke-dasharray="4 3"/><line x1="'+xm+'" x2="'+xm+'" y1="'+Tp+'" y2="'+(Tp+ph)+'" stroke="#c4262e" stroke-dasharray="4 3"/><text x="'+(xm+6)+'" y="'+(Tp+14)+'" font-size="11" fill="#c4262e">'+n80+' of '+n+' sub categories = 80%</text><text x="'+L+'" y="'+(H-14)+'" font-size="10" fill="#605e5c">Sub categories, largest to smallest. Line = cumulative share.</text>';
+  return'<section class="pbc">'+ttl('Pareto analysis','Which sub categories carry the '+(met=='s'?'sales':'profit'))+'<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Pareto chart">'+o+'</svg></section>'}
+ function variance(){var a=Ys[pr],b=Ys[pr+1],A=by(R.filter(function(o){return o.y==a}),'g',met),B=by(R.filter(function(o){return o.y==b}),'g',met),d={},ks,i,tot=0,W=420,H=280,L=178,Tp=6,half=(W-L-10)/2,x0=L+half,mx,rh,o='',pairs='';
+  ks=Object.keys(B).concat(Object.keys(A)).filter(function(k,j,arr){return arr.indexOf(k)==j});
+  ks.forEach(function(k){d[k]=(B[k]||0)-(A[k]||0);tot+=d[k]});ks.sort(function(p,q){return d[q]-d[p]});
+  mx=Math.max.apply(null,ks.map(function(k){return Math.abs(d[k])}))||1;rh=(H-Tp-10)/ks.length;
+  ks.forEach(function(k,j){var v=d[k],w=Math.abs(v)/mx*(half-52),y=Tp+j*rh;
+   o+='<g><text x="'+(L-8)+'" y="'+(y+rh/2+4)+'" text-anchor="end" font-size="11" fill="#605e5c">'+esc(k)+'</text><rect x="'+(v>=0?x0:x0-w)+'" y="'+(y+rh*.2)+'" width="'+w+'" height="'+(rh*.6)+'" fill="'+(v>=0?'#1AAB40':'#D64550')+'"><title>'+esc(k)+': '+sign(v)+'</title></rect><text x="'+(v>=0?x0+w+5:x0-w-5)+'" y="'+(y+rh/2+4)+'" text-anchor="'+(v>=0?'start':'end')+'" font-size="11" fill="#252423">'+sign(v)+'</text></g>'});
+  o+='<line x1="'+x0+'" x2="'+x0+'" y1="'+Tp+'" y2="'+(H-10)+'" stroke="#8a8886"/>';
+  for(i=0;i<Ys.length-1;i++)pairs+='<button data-d="ay" data-v="'+i+'" aria-pressed="'+(i==pr)+'">'+Ys[i]+' → '+Ys[i+1]+'</button>';
+  return'<section class="pbc">'+ttl('What changed','Change by category, '+a+' to '+b+': <b>'+sign(tot)+'</b> in total')+'<div class="seg">'+pairs+'</div><svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Change by category">'+o+'</svg></section>'}
+ function heat(){var m={},mn=1e18,mx=0,k;R.forEach(function(o){k=o.y*100+o.m;m[k]=(m[k]||0)+o[met]});for(k in m){mn=Math.min(mn,m[k]);mx=Math.max(mx,m[k])}
+  return'<section class="pbc">'+ttl('Seasonality heatmap','Monthly '+(met=='s'?'sales':'profit')+' in $M. Darker means higher.')+'<table class="heat"><thead><tr><th></th>'+MN.map(function(n){return'<th>'+n+'</th>'}).join('')+'</tr></thead><tbody>'+Ys.map(function(y){return'<tr><th>'+y+'</th>'+MN.map(function(n,i){var v=m[y*100+i+1]||0,a=.08+.92*((v-mn)/(mx-mn||1));return'<td title="'+n+' '+y+': '+money(v)+'" style="background:rgba(230,108,55,'+a.toFixed(2)+');color:'+(a>.55?'#fff':'#252423')+'">'+(v/1e6).toFixed(1)+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table></section>'}
+ function draw(){var sc0=st.scrollTop;
+  st.innerHTML='<div class="pb"><div class="pbn"><span>Beyond the report: analysis that goes past standard drag-and-drop visuals.</span><span class="seg">Measure <button data-d="am" data-v="s" aria-pressed="'+(met=='s')+'">Sales</button><button data-d="am" data-v="f" aria-pressed="'+(met=='f')+'">Profit</button></span></div>'+
+  '<section class="pbc"><h4>Auto-generated insights<small>Written by code from the data, not typed by hand</small></h4><ul class="ins">'+insights().map(function(z){return'<li>'+z+'</li>'}).join('')+'</ul></section>'+
+  '<div class="pbg adv">'+pareto()+variance()+'</div>'+heat()+'</div>';st.scrollTop=sc0}
+ biFn=function(d,v){if(d=='am')met=v;else if(d=='ay')pr=+v;draw()};
+ draw()},function(){if(t==tk)st.innerHTML=miss(s.d.file)})}
+function glyph(s){return{dash:'▥',bi:'▥',adv:'✦',ba:'⇄',run:'▶',embed:'◎',html:'☰'}[s.k]||(/\.(py|sql)$/.test(s.f||'')?'{ }':/\.(mp4|webm)$/.test(s.f||'')?'▷':/\.xlsx?$/.test(s.f||'')?'▦':'▤')}
+function open(p){cur=p;idx=0;$('mt').textContent=p.name;$('mg').textContent=p.tag;$('dsc').textContent=p.desc;
+ $('ths').innerHTML=p.slides.map(function(s,i){var im=/\.(png|jpe?g|webp)$/i.test(s.f||'')?'<img src="'+esc(s.f)+'" alt="" onerror="this.remove()">':'';return'<button class="th" data-s="'+i+'" aria-label="'+esc(s.t)+'">'+im+'<b>'+glyph(s)+'</b><span>'+esc(s.t)+'</span></button>'}).join('');
+ $('ab').innerHTML=(p.scripts?'<button class="btn main" id="run">▶ Run the code</button>':'')+'<a class="btn" id="dl" download hidden>Download file</a>'+(p.repo?'<a class="btn" href="'+esc(p.repo)+'" target="_blank" rel="noopener">GitHub ↗</a>':'')+(p.links||[]).map(function(l){return'<a class="btn" href="'+esc(l[1])+'" target="_blank" rel="noopener">'+esc(l[0])+'</a>'}).join('');
+ $('md').hidden=false;document.body.style.overflow='hidden';go(0)}
+function close(){$('md').hidden=true;document.body.style.overflow='';tk++}
+function load(){return pyP||(pyP=new Promise(function(ok,no){var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js';s.onload=function(){loadPyodide().then(function(p){return p.loadPackage(['pandas','matplotlib']).then(function(){ok(p)})}).catch(no)};s.onerror=function(){no('could not load Python')};document.head.appendChild(s)}))}
+function res(py,sh){var h='',u;
+ if(!sh.c&&py.FS.analyzePath('after.csv').exists){sh.c=1;h+='<p class="mu">Cleaned data (after.csv)</p>'+tbl(csv(py.FS.readFile('after.csv',{encoding:'utf8'})))}
+ if(!sh.p&&py.FS.analyzePath('dashboard.png').exists){sh.p=1;u=URL.createObjectURL(new Blob([py.FS.readFile('dashboard.png')],{type:'image/png'}));h+='<p class="mu">Dashboard generated by the code</p><img class="im" src="'+u+'" alt="Generated dashboard">'}
+ return h}
+function run(){if(busy)return;var p=cur,b=$('run'),k=p.slides.findIndex(function(s){return s.k=='run'}),html='<h3>Run output</h3>';busy=1;b.disabled=true;b.textContent='Running…';
+ function put(x,msg){html+=x;p.out=html+(msg?'<p class="mu">'+msg+'</p>':'');if(cur==p&&p.slides[idx]&&p.slides[idx].k=='run'){$('st').innerHTML=p.out}}
+ if(k>=0)go(k);put('','Loading Python, pandas and matplotlib. The first run takes a little while…');
+ load().then(function(py){['after.csv','dashboard.png'].forEach(function(f){try{py.FS.unlink(f)}catch(e){}});
+  return get(p.input).then(function(t){py.FS.writeFile('before.csv',t);var seq=Promise.resolve(),sh={};
+   p.scripts.forEach(function(f,i){var nm=f.split('/').pop();seq=seq.then(function(){put('','Running '+nm+'…');return get(f).then(function(src){var buf='';py.setStdout({batched:function(s){buf+=s+'\n'}});return py.runPythonAsync(src).then(function(){put('<h3>Step '+(i+1)+' · '+esc(nm)+'</h3><pre>'+esc(buf||'(no printed output)')+'</pre>'+res(py,sh),'')})})})});
+   return seq})
+ }).catch(function(e){put('<pre>Could not run the code: '+esc(e)+'</pre>','')}).then(function(){busy=0;var bb=$('run');if(bb&&cur==p){bb.disabled=false;bb.textContent='▶ Run again'}})}
+$('cards').innerHTML=P.map(function(p,i){return'<article class="panel card"><h3>'+esc(p.name)+'</h3><div class="tg">'+esc(p.tag)+'</div><p>'+esc(p.blurb)+'</p><button class="btn main" data-o="'+i+'">Open project</button></article>'}).join('');
+document.addEventListener('click',function(e){var t=e.target,b;
+ if(b=t.closest('.bar')){drawFn&&drawFn(b.dataset.k);return}
+ if(b=t.closest('[data-o]')){open(P[b.dataset.o]);return}
+ if(b=t.closest('.th')){go(+b.dataset.s);return}
+ if(t.closest('#pr')){go(idx-1);return}
+ if(t.closest('#nx')){go(idx+1);return}
+ if(t.closest('#run')){run();return}
+ if(t.id=='md'||t.closest('#mc')){close();return}
+ if(b=t.closest('[data-d]')){biFn&&biFn(b.dataset.d,b.dataset.v);return}
+ if(b=t.closest('[data-z]')){var z=b.dataset.z,sg=$('st');if(z=='fit')zfit();else if(z=='fs'){if(document.fullscreenElement)document.exitFullscreen();else if(sg.requestFullscreen)sg.requestFullscreen()}else zset(zs+(z=='+'?.1:-.1));return}
+ if(b=t.closest('[data-sh]')){var xv=b.closest('.xv');xv.firstChild.innerHTML=xtab(xv.dataset.u,b.dataset.sh);return}
+ if(b=t.closest('[data-f]')){lb(b.dataset.f);return}
+ if(t.id=='lb'||t.id=='lc')$('lb').hidden=true});
+document.addEventListener('input',function(e){if(e.target.id=='zr')zset(e.target.value/100)});
+document.addEventListener('fullscreenchange',function(){setTimeout(zfit,80)});
+document.addEventListener('keydown',function(e){
+ if(e.key=='Escape'){if(!$('lb').hidden)$('lb').hidden=true;else if(!$('md').hidden)close()}
+ else if(!$('md').hidden&&cur.slides.length){if(e.key=='ArrowLeft')go(idx-1);else if(e.key=='ArrowRight')go(idx+1)}});
+})();
+</script>
+</body>
+</html>
